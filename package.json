@@ -1,0 +1,19 @@
+{
+  "name": "piano-course",
+  "version": "1.0.0",
+  "description": "Interactive piano learning web app with MIDI parser, interactive piano, and progressive activities",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node tests/run.js",
+    "deploy": "node build.js"
+  },
+  "keywords": [
+    "piano",
+    "music",
+    "learning",
+    "midi",
+    "webapp"
+  ],
+  "license": "MIT"
+}

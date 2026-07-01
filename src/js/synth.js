@@ -102,12 +102,11 @@ class PianoSynth {
      */
     playFeedback(correct) {
         if (!this.initialized) return;
-        const synth = new Tone.Synth().toDestination();
         if (correct) {
-            synth.triggerAttackRelease('E5', '8n');
-            setTimeout(() => synth.triggerAttackRelease('G5', '8n'), 100);
+            this.synth.triggerAttackRelease('E5', '8n');
+            setTimeout(() => this.synth.triggerAttackRelease('G5', '8n'), 100);
         } else {
-            synth.triggerAttackRelease('A2', '8n');
+            this.synth.triggerAttackRelease('A2', '8n');
         }
     }
 

@@ -1,13 +1,6 @@
 // Sample Song Data with embedded minimal MIDI (base64-encoded)
 // In production, these would be real MIDI files from /midi/ directory
 
-const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-
-function noteNumberToName(noteNumber) {
-    const octave = Math.floor(noteNumber / 12) - 1;
-    return NOTE_NAMES[noteNumber % 12] + octave;
-}
-
 // Build minimal MIDI from note sequences for demo purposes
 function buildMinimalMidi(notes, tempoBpm = 120, timeDivision = 480) {
     // This generates a minimal valid MIDI file from an array of { note, startTime, duration, velocity }

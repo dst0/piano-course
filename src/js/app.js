@@ -232,8 +232,7 @@ class PianoApp {
 
     async onPianoKeyClick(note, element) {
         if (!this.synth.initialized) await this.synth.init();
-        const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
-        synth.triggerAttackRelease(noteNumberToName(note), '8n');
+        this.synth.playNote(note, '8n');
 
         element.classList.add('active');
         setTimeout(() => element.classList.remove('active'), 200);
@@ -355,8 +354,7 @@ class PianoApp {
             beat.onclick = async () => {
                 if (!this.synth.initialized) await this.synth.init();
                 const note = parseInt(beat.dataset.note);
-                const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
-                synth.triggerAttackRelease(noteNumberToName(note), '8n');
+                this.synth.playNote(note, '8n');
                 beat.classList.add('active');
                 setTimeout(() => beat.classList.remove('active'), 300);
             };
@@ -409,8 +407,7 @@ class PianoApp {
 
     async playSightNote(note) {
         if (!this.synth.initialized) await this.synth.init();
-        const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
-        synth.triggerAttackRelease(noteNumberToName(note), '2n');
+        this.synth.playNote(note, '2n');
     }
 
     renderPlayAlong(container, step, activity) {
@@ -457,8 +454,7 @@ class PianoApp {
     onActivityKeyClick(note, step, element) {
         async function play() {
             if (!app.synth.initialized) await app.synth.init();
-            const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
-            synth.triggerAttackRelease(noteNumberToName(note), '8n');
+            app.synth.playNote(note, '8n');
         }
         play();
 

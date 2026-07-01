@@ -1,6 +1,25 @@
 // MIDI Parser - Lightweight parser for standard MIDI files
 // Parses .mid files (binary) and extracts note events, tempo, and metadata
 
+// Note number to name mapping
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+function noteNumberToName(noteNumber) {
+    const octave = Math.floor(noteNumber / 12) - 1;
+    const name = NOTE_NAMES[noteNumber % 12];
+    return name + octave;
+}
+
+function noteNameToNumber(name) {
+    // e.g., "C4" -> 60, "A4" -> 69
+    const match = name.match(/^([A-G]#?)(-?\d)$/);
+    if (!match) return null;
+    const [, note, octave] = match;
+    const noteIndex = NOTE_NAMES.indexOf(note);
+    if (noteIndex === -1) return null;
+    return (parseInt(octave) + 1) * 12 + noteIndex;
+}
+
 class MidiParser {
     /**
      * Parse a MIDI file from an ArrayBuffer or Uint8Array
@@ -30,6 +49,7 @@ class MidiParser {
     constructor(bytes) {
         this.bytes = bytes;
         this.pos = 0;
+        this.runningStatus = 0;
     }
 
     parse() {
@@ -86,23 +106,24 @@ class MidiParser {
                 const len = this.readVarLen();
                 const data = this.readBytes(len);
                 events.push({ type: 'sysex', delta, data, len });
-            } else if (eventType === 0x00) {
-                // Running status - skip for now
-                // In a full implementation, track last status byte
-                const len = this.readVarLen();
-                if (len > 0) {
-                    const data = this.readBytes(len);
-                    events.push({ type: 'unknown', delta, data, len });
+            } else if (eventType < 0x80) {
+                // Running status: reuse the last status byte
+                // The byte is the first data byte of the previous status
+                const data = [eventType];
+                if (this.runningStatus !== 0xA0 && this.runningStatus !== 0xD0) {
+                    data.push(this.readUint8());
                 }
+                events.push({ type: 'midi', status: this.runningStatus, delta, data });
             } else {
                 // MIDI event (note on, note off, etc.)
-                const status = eventType;
+                this.pos++; // skip status byte
+                this.runningStatus = eventType;
                 let data = [];
 
-                if ((status & 0xF0) !== 0xF0) {
+                if ((eventType & 0xF0) !== 0xF0) {
                     if (this.pos < this.bytes.length) {
                         data.push(this.readUint8());
-                        if (status !== 0xA0 && status !== 0xD0) {
+                        if (eventType !== 0xA0 && eventType !== 0xD0) {
                             data.push(this.readUint8());
                         }
                     }
@@ -111,7 +132,7 @@ class MidiParser {
                     data = this.readBytes(len);
                 }
 
-                events.push({ type: 'midi', status, delta, data });
+                events.push({ type: 'midi', status: eventType, delta, data });
             }
         }
 
@@ -263,23 +284,4 @@ class MidiParser {
         }
         return data;
     }
-}
-
-// Note number to name mapping
-const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-
-function noteNumberToName(noteNumber) {
-    const octave = Math.floor(noteNumber / 12) - 1;
-    const name = NOTE_NAMES[noteNumber % 12];
-    return name + octave;
-}
-
-function noteNameToNumber(name) {
-    // e.g., "C4" -> 60, "A4" -> 69
-    const match = name.match(/^([A-G]#?)(-?\d)$/);
-    if (!match) return null;
-    const [, note, octave] = match;
-    const noteIndex = NOTE_NAMES.indexOf(note);
-    if (noteIndex === -1) return null;
-    return (parseInt(octave) + 1) * 12 + noteIndex;
 }
