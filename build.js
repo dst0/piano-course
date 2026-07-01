@@ -43,8 +43,18 @@ function build() {
 
     fs.writeFileSync(path.join(OUT, 'index.html'), html, 'utf8');
 
+    // Also copy to docs/ for GitHub Pages
+    const DOCS = path.join(__dirname, 'docs');
+    if (!fs.existsSync(DOCS)) fs.mkdirSync(DOCS, { recursive: true });
+    fs.writeFileSync(path.join(DOCS, 'index.html'), html, 'utf8');
+    // Ensure .nojekyll exists
+    if (!fs.existsSync(path.join(DOCS, '.nojekyll'))) {
+        fs.writeFileSync(path.join(DOCS, '.nojekyll'), '', 'utf8');
+    }
+
     const size = Math.round(html.length / 1024);
     console.log(`✓ Built dist/index.html (${size} KB)`);
+    console.log(`✓ Deployed to docs/index.html for GitHub Pages`);
 }
 
 try {
