@@ -77,15 +77,14 @@ body {
 
 /* ===== LOADING SCREEN ===== */
 #loading-screen {
-  display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
   min-height: 100vh;
 }
 
-#loading-screen:not(.active) {
-  display: none;
+#loading-screen.active {
+  display: flex;
 }
 
 .loading-content {
