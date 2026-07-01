@@ -1,0 +1,1015 @@
+/* ===== RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --secondary: #f59e0b;
+  --secondary-light: #fbbf24;
+  --success: #10b981;
+  --success-light: #34d399;
+  --error: #ef4444;
+  --error-light: #f87171;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --text-lighter: #94a3b8;
+  --border: #e2e8f0;
+  --shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family:
+    "Nunito",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+  min-height: 100vh;
+}
+
+#loading-screen:not(.active) {
+  display: none;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-piano {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 2rem;
+}
+
+.piano-key {
+  width: 24px;
+  height: 60px;
+  border-radius: 0 0 4px 4px;
+  animation: pianoBounce 1.5s ease-in-out infinite;
+}
+
+.piano-key.white {
+  background: white;
+}
+
+.piano-key.black {
+  background: #1e293b;
+  height: 40px;
+  margin: 0 -8px;
+  z-index: 1;
+}
+
+.piano-key:nth-child(1) {
+  animation-delay: 0s;
+}
+.piano-key:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.piano-key:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.piano-key:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.piano-key:nth-child(5) {
+  animation-delay: 0.4s;
+}
+.piano-key:nth-child(6) {
+  animation-delay: 0.5s;
+}
+.piano-key:nth-child(7) {
+  animation-delay: 0.6s;
+}
+.piano-key:nth-child(8) {
+  animation-delay: 0.7s;
+}
+.piano-key:nth-child(9) {
+  animation-delay: 0.8s;
+}
+.piano-key:nth-child(10) {
+  animation-delay: 0.9s;
+}
+
+@keyframes pianoBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.loading-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.loading-subtitle {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.loading-progress {
+  width: 0;
+  height: 100%;
+  background: white;
+  border-radius: 4px;
+  animation: loadProgress 2s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: white;
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  flex: 1;
+}
+
+.header-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--bg);
+}
+
+.song-title,
+.activity-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  flex: 1;
+}
+
+.song-level {
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.activity-progress {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+/* ===== HOME CONTENT ===== */
+.home-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+section h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+/* ===== WELCOME / PROGRESS ===== */
+.welcome-section {
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.welcome-section h2 {
+  color: white;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.level-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--secondary);
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 1rem;
+  opacity: 0.9;
+  color: white;
+}
+
+/* ===== SONGS GRID ===== */
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.song-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.song-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.song-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.song-card.locked::after {
+  content: "🔒";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.25rem;
+}
+
+.song-card.completed {
+  border-color: var(--success);
+}
+
+.song-card.completed::before {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--success);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 0 var(--radius) 0 var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.song-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.song-icon {
+  font-size: 2rem;
+}
+
+.song-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.song-card-level {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.song-card-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.concept-tag {
+  background: var(--bg);
+  color: var(--text-light);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ===== CONCEPTS GRID ===== */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.concept-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.concept-card.mastered {
+  border: 2px solid var(--success);
+}
+
+.concept-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.concept-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.concept-status {
+  font-size: 0.8rem;
+  color: var(--text-lighter);
+  font-weight: 600;
+}
+
+/* ===== SONG SCREEN ===== */
+.song-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.song-preview {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.piano-display {
+  margin-bottom: 1.5rem;
+}
+
+.play-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.play-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+.play-btn:active {
+  transform: scale(0.98);
+}
+
+.play-btn.playing {
+  background: var(--error);
+}
+
+/* ===== ACTIVITIES LIST ===== */
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.activity-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  border: 2px solid transparent;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.activity-card.completed {
+  border-color: var(--success);
+}
+
+.activity-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activity-icon {
+  font-size: 2.5rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.activity-desc {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.activity-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.activity-star {
+  font-size: 1rem;
+}
+
+.activity-star.earned {
+  opacity: 1;
+}
+
+.activity-star.empty {
+  opacity: 0.3;
+}
+
+/* ===== PIANO KEYBOARD ===== */
+.piano-keyboard {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  height: 180px;
+  user-select: none;
+  margin: 0 auto;
+}
+
+.piano-key-white,
+.piano-key-black {
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    transform 0.1s;
+}
+
+.piano-key-white {
+  width: 50px;
+  height: 180px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0 0 6px 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.piano-key-white:hover {
+  background: #f1f5f9;
+}
+
+.piano-key-white.active {
+  background: var(--primary-light);
+  transform: scaleY(0.98);
+}
+
+.piano-key-white.correct {
+  background: var(--success-light) !important;
+}
+
+.piano-key-white.wrong {
+  background: var(--error-light) !important;
+}
+
+.piano-key-black {
+  width: 32px;
+  height: 110px;
+  background: #1e293b;
+  border-radius: 0 0 4px 4px;
+  position: absolute;
+  z-index: 2;
+  margin-left: -16px;
+}
+
+.piano-key-black:hover {
+  background: #334155;
+}
+
+.piano-key-black.active {
+  background: var(--primary) !important;
+  transform: scaleY(0.98);
+}
+
+.note-label {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-lighter);
+  pointer-events: none;
+}
+
+/* ===== ACTIVITY SCREENS ===== */
+.activity-content {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.activity-instructions {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.activity-instructions h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.activity-instructions p {
+  color: var(--text-light);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Note Recognition Activity */
+.note-recognition {
+  text-align: center;
+}
+
+.note-display {
+  background: var(--primary);
+  color: white;
+  font-size: 3rem;
+  font-weight: 900;
+  padding: 2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  display: inline-block;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* Rhythm Activity */
+.rhythm-display {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.rhythm-beat {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    background 0.2s;
+}
+
+.rhythm-beat.whole {
+  width: 120px;
+  background: var(--primary);
+  color: white;
+}
+
+.rhythm-beat.half {
+  width: 90px;
+  background: var(--primary-light);
+  color: white;
+}
+
+.rhythm-beat.quarter {
+  background: var(--secondary);
+  color: white;
+}
+
+.rhythm-beat.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+}
+
+.rhythm-beat.correct {
+  background: var(--success) !important;
+}
+
+.rhythm-beat.wrong {
+  background: var(--error) !important;
+}
+
+/* Sight Reading Activity */
+.sight-reading {
+  text-align: center;
+}
+
+.staff-display {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.note-on-staff {
+  font-size: 4rem;
+  margin: 1rem 0;
+}
+
+.note-options {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.note-option {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.note-option:hover {
+  border-color: var(--primary);
+  background: var(--bg);
+}
+
+.note-option.correct {
+  border-color: var(--success);
+  background: #ecfdf5;
+}
+
+.note-option.wrong {
+  border-color: var(--error);
+  background: #fef2f2;
+}
+
+/* Play Along Activity */
+.play-along {
+  text-align: center;
+}
+
+.falling-notes-container {
+  position: relative;
+  height: 300px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.falling-note {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  font-size: 0.8rem;
+  transition: none;
+}
+
+.hit-zone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: rgba(99, 102, 241, 0.1);
+  border-top: 2px solid var(--primary);
+}
+
+/* ===== CELEBRATION MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+
+.stars-animation {
+  margin-bottom: 1rem;
+}
+
+.star {
+  font-size: 2.5rem;
+  display: inline-block;
+  animation: starPop 0.5s ease-out both;
+}
+
+.star:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.star:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.3) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.celebration h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.celebration p {
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.stars-earned {
+  margin-bottom: 2rem;
+}
+
+.stars-earned .star {
+  font-size: 3rem;
+}
+
+.continue-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.continue-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-title {
+    font-size: 1.25rem;
+  }
+
+  .home-content,
+  .song-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .songs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .concepts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .loading-title {
+    font-size: 1.75rem;
+  }
+
+  .piano-key-white {
+    width: 36px;
+    height: 140px;
+  }
+
+  .piano-key-black {
+    width: 24px;
+    height: 85px;
+    margin-left: -12px;
+  }
+
+  .note-display {
+    font-size: 2rem;
+    padding: 1.5rem;
+  }
+
+  .rhythm-beat {
+    width: 45px;
+    height: 45px;
+    font-size: 0.9rem;
+  }
+
+  .rhythm-beat.whole {
+    width: 90px;
+  }
+
+  .rhythm-beat.half {
+    width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-stats {
+    font-size: 0.8rem;
+  }
+
+  .concepts-grid {
+    grid-template-columns: 1fr;
+  }
+}

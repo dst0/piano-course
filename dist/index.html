@@ -1,0 +1,2739 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piano Learning Adventure 🎹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --secondary: #f59e0b;
+  --secondary-light: #fbbf24;
+  --success: #10b981;
+  --success-light: #34d399;
+  --error: #ef4444;
+  --error-light: #f87171;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --text-lighter: #94a3b8;
+  --border: #e2e8f0;
+  --shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family:
+    "Nunito",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+  min-height: 100vh;
+}
+
+#loading-screen:not(.active) {
+  display: none;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-piano {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 2rem;
+}
+
+.piano-key {
+  width: 24px;
+  height: 60px;
+  border-radius: 0 0 4px 4px;
+  animation: pianoBounce 1.5s ease-in-out infinite;
+}
+
+.piano-key.white {
+  background: white;
+}
+
+.piano-key.black {
+  background: #1e293b;
+  height: 40px;
+  margin: 0 -8px;
+  z-index: 1;
+}
+
+.piano-key:nth-child(1) {
+  animation-delay: 0s;
+}
+.piano-key:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.piano-key:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.piano-key:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.piano-key:nth-child(5) {
+  animation-delay: 0.4s;
+}
+.piano-key:nth-child(6) {
+  animation-delay: 0.5s;
+}
+.piano-key:nth-child(7) {
+  animation-delay: 0.6s;
+}
+.piano-key:nth-child(8) {
+  animation-delay: 0.7s;
+}
+.piano-key:nth-child(9) {
+  animation-delay: 0.8s;
+}
+.piano-key:nth-child(10) {
+  animation-delay: 0.9s;
+}
+
+@keyframes pianoBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.loading-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.loading-subtitle {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.loading-progress {
+  width: 0;
+  height: 100%;
+  background: white;
+  border-radius: 4px;
+  animation: loadProgress 2s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: white;
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  flex: 1;
+}
+
+.header-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--bg);
+}
+
+.song-title,
+.activity-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  flex: 1;
+}
+
+.song-level {
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.activity-progress {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+/* ===== HOME CONTENT ===== */
+.home-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+section h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+/* ===== WELCOME / PROGRESS ===== */
+.welcome-section {
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.welcome-section h2 {
+  color: white;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.level-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--secondary);
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 1rem;
+  opacity: 0.9;
+  color: white;
+}
+
+/* ===== SONGS GRID ===== */
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.song-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.song-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.song-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.song-card.locked::after {
+  content: "🔒";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.25rem;
+}
+
+.song-card.completed {
+  border-color: var(--success);
+}
+
+.song-card.completed::before {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--success);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 0 var(--radius) 0 var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.song-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.song-icon {
+  font-size: 2rem;
+}
+
+.song-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.song-card-level {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.song-card-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.concept-tag {
+  background: var(--bg);
+  color: var(--text-light);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ===== CONCEPTS GRID ===== */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.concept-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.concept-card.mastered {
+  border: 2px solid var(--success);
+}
+
+.concept-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.concept-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.concept-status {
+  font-size: 0.8rem;
+  color: var(--text-lighter);
+  font-weight: 600;
+}
+
+/* ===== SONG SCREEN ===== */
+.song-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.song-preview {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.piano-display {
+  margin-bottom: 1.5rem;
+}
+
+.play-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.play-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+.play-btn:active {
+  transform: scale(0.98);
+}
+
+.play-btn.playing {
+  background: var(--error);
+}
+
+/* ===== ACTIVITIES LIST ===== */
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.activity-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  border: 2px solid transparent;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.activity-card.completed {
+  border-color: var(--success);
+}
+
+.activity-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activity-icon {
+  font-size: 2.5rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.activity-desc {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.activity-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.activity-star {
+  font-size: 1rem;
+}
+
+.activity-star.earned {
+  opacity: 1;
+}
+
+.activity-star.empty {
+  opacity: 0.3;
+}
+
+/* ===== PIANO KEYBOARD ===== */
+.piano-keyboard {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  height: 180px;
+  user-select: none;
+  margin: 0 auto;
+}
+
+.piano-key-white,
+.piano-key-black {
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    transform 0.1s;
+}
+
+.piano-key-white {
+  width: 50px;
+  height: 180px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0 0 6px 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.piano-key-white:hover {
+  background: #f1f5f9;
+}
+
+.piano-key-white.active {
+  background: var(--primary-light);
+  transform: scaleY(0.98);
+}
+
+.piano-key-white.correct {
+  background: var(--success-light) !important;
+}
+
+.piano-key-white.wrong {
+  background: var(--error-light) !important;
+}
+
+.piano-key-black {
+  width: 32px;
+  height: 110px;
+  background: #1e293b;
+  border-radius: 0 0 4px 4px;
+  position: absolute;
+  z-index: 2;
+  margin-left: -16px;
+}
+
+.piano-key-black:hover {
+  background: #334155;
+}
+
+.piano-key-black.active {
+  background: var(--primary) !important;
+  transform: scaleY(0.98);
+}
+
+.note-label {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-lighter);
+  pointer-events: none;
+}
+
+/* ===== ACTIVITY SCREENS ===== */
+.activity-content {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.activity-instructions {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.activity-instructions h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.activity-instructions p {
+  color: var(--text-light);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Note Recognition Activity */
+.note-recognition {
+  text-align: center;
+}
+
+.note-display {
+  background: var(--primary);
+  color: white;
+  font-size: 3rem;
+  font-weight: 900;
+  padding: 2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  display: inline-block;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* Rhythm Activity */
+.rhythm-display {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.rhythm-beat {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    background 0.2s;
+}
+
+.rhythm-beat.whole {
+  width: 120px;
+  background: var(--primary);
+  color: white;
+}
+
+.rhythm-beat.half {
+  width: 90px;
+  background: var(--primary-light);
+  color: white;
+}
+
+.rhythm-beat.quarter {
+  background: var(--secondary);
+  color: white;
+}
+
+.rhythm-beat.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+}
+
+.rhythm-beat.correct {
+  background: var(--success) !important;
+}
+
+.rhythm-beat.wrong {
+  background: var(--error) !important;
+}
+
+/* Sight Reading Activity */
+.sight-reading {
+  text-align: center;
+}
+
+.staff-display {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.note-on-staff {
+  font-size: 4rem;
+  margin: 1rem 0;
+}
+
+.note-options {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.note-option {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.note-option:hover {
+  border-color: var(--primary);
+  background: var(--bg);
+}
+
+.note-option.correct {
+  border-color: var(--success);
+  background: #ecfdf5;
+}
+
+.note-option.wrong {
+  border-color: var(--error);
+  background: #fef2f2;
+}
+
+/* Play Along Activity */
+.play-along {
+  text-align: center;
+}
+
+.falling-notes-container {
+  position: relative;
+  height: 300px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.falling-note {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  font-size: 0.8rem;
+  transition: none;
+}
+
+.hit-zone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: rgba(99, 102, 241, 0.1);
+  border-top: 2px solid var(--primary);
+}
+
+/* ===== CELEBRATION MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+
+.stars-animation {
+  margin-bottom: 1rem;
+}
+
+.star {
+  font-size: 2.5rem;
+  display: inline-block;
+  animation: starPop 0.5s ease-out both;
+}
+
+.star:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.star:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.3) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.celebration h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.celebration p {
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.stars-earned {
+  margin-bottom: 2rem;
+}
+
+.stars-earned .star {
+  font-size: 3rem;
+}
+
+.continue-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.continue-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-title {
+    font-size: 1.25rem;
+  }
+
+  .home-content,
+  .song-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .songs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .concepts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .loading-title {
+    font-size: 1.75rem;
+  }
+
+  .piano-key-white {
+    width: 36px;
+    height: 140px;
+  }
+
+  .piano-key-black {
+    width: 24px;
+    height: 85px;
+    margin-left: -12px;
+  }
+
+  .note-display {
+    font-size: 2rem;
+    padding: 1.5rem;
+  }
+
+  .rhythm-beat {
+    width: 45px;
+    height: 45px;
+    font-size: 0.9rem;
+  }
+
+  .rhythm-beat.whole {
+    width: 90px;
+  }
+
+  .rhythm-beat.half {
+    width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-stats {
+    font-size: 0.8rem;
+  }
+
+  .concepts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Loading Screen -->
+      <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+          <div class="loading-piano">
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+          </div>
+          <h1 class="loading-title">Piano Learning Adventure</h1>
+          <p class="loading-subtitle">Loading your musical journey...</p>
+          <div class="loading-bar">
+            <div class="loading-progress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Screen -->
+      <div id="home-screen" class="screen">
+        <header class="app-header">
+          <h1 class="app-title">🎹 Piano Adventure</h1>
+          <div class="header-stats">
+            <span class="stat">⭐ <span id="total-stars">0</span></span>
+            <span class="stat"
+              >🎵 <span id="songs-complete">0</span> songs</span
+            >
+          </div>
+        </header>
+
+        <main class="home-content">
+          <section class="welcome-section">
+            <h2>Your Learning Journey</h2>
+            <div class="progress-overview">
+              <div class="level-badge" id="current-level">Level 1</div>
+              <div class="progress-bar-container">
+                <div class="progress-bar" id="overall-progress"></div>
+              </div>
+              <p class="progress-text">Keep going! You're doing great!</p>
+            </div>
+          </section>
+
+          <section class="songs-section">
+            <h2>Your Songs</h2>
+            <div id="songs-list" class="songs-grid">
+              <!-- Songs populated by JS -->
+            </div>
+          </section>
+
+          <section class="concepts-section">
+            <h2>Skills & Concepts</h2>
+            <div id="concepts-list" class="concepts-grid">
+              <!-- Concepts populated by JS -->
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Song Screen -->
+      <div id="song-screen" class="screen">
+        <header class="app-header">
+          <button class="back-btn" onclick="app.goHome()">← Back</button>
+          <h1 id="song-title" class="song-title">Song Title</h1>
+          <div class="song-level" id="song-level">Level 1</div>
+        </header>
+
+        <main class="song-content">
+          <section class="song-preview">
+            <div id="piano-display" class="piano-display"></div>
+            <button
+              class="play-btn"
+              id="play-song-btn"
+              onclick="app.playSong()"
+            >
+              ▶ Play Song
+            </button>
+          </section>
+
+          <section class="activities-section">
+            <h2>Activities</h2>
+            <div id="activities-list" class="activities-list">
+              <!-- Activities populated by JS -->
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Activity Screen -->
+      <div id="activity-screen" class="screen">
+        <header class="app-header">
+          <button class="back-btn" onclick="app.goToSong()">← Back</button>
+          <h1 id="activity-title" class="activity-title">Activity Title</h1>
+          <div class="activity-progress" id="activity-progress">
+            <span id="current-step">1</span> / <span id="total-steps">5</span>
+          </div>
+        </header>
+
+        <main id="activity-content" class="activity-content">
+          <!-- Activity content populated by JS -->
+        </main>
+      </div>
+
+      <!-- Celebration Modal -->
+      <div id="celebration-modal" class="modal">
+        <div class="modal-content celebration">
+          <div class="stars-animation">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <h2 id="celebration-title">Amazing!</h2>
+          <p id="celebration-message">You completed the activity!</p>
+          <div class="stars-earned" id="stars-earned">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <button class="continue-btn" onclick="app.closeCelebration()">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tone.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <script>
+      
+// ---- js/midi-parser.js ----
+// MIDI Parser - Lightweight parser for standard MIDI files
+// Parses .mid files (binary) and extracts note events, tempo, and metadata
+
+class MidiParser {
+    /**
+     * Parse a MIDI file from an ArrayBuffer or Uint8Array
+     * @param {ArrayBuffer|Uint8Array} data
+     * @returns {MidiSong}
+     */
+    static parse(data) {
+        const bytes = new Uint8Array(data);
+        const parser = new MidiParser(bytes);
+        return parser.parse();
+    }
+
+    /**
+     * Parse a MIDI file from base64 string
+     * @param {string} base64
+     * @returns {MidiSong}
+     */
+    static parseBase64(base64) {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+        return this.parse(bytes);
+    }
+
+    constructor(bytes) {
+        this.bytes = bytes;
+        this.pos = 0;
+    }
+
+    parse() {
+        const header = this.readHeader();
+        const tracks = [];
+
+        for (let i = 0; i < header.numTracks; i++) {
+            tracks.push(this.readTrack());
+        }
+
+        return {
+            header,
+            tracks,
+            notes: this.extractNotes(tracks),
+            tempo: this.extractTempo(tracks),
+            timeSignature: this.extractTimeSignature(tracks)
+        };
+    }
+
+    readHeader() {
+        const chunk = this.readString(4);
+        if (chunk !== 'MThd') throw new Error('Not a valid MIDI file: expected MThd');
+
+        const length = this.readUint32();
+        const format = this.readUint16();
+        const numTracks = this.readUint16();
+        const timeDivision = this.readUint16();
+
+        return { format, numTracks, timeDivision, length };
+    }
+
+    readTrack() {
+        const chunk = this.readString(4);
+        if (chunk !== 'TRK' && chunk !== 'MTrk') throw new Error(`Expected track chunk, got ${chunk}`);
+
+        const length = this.readUint32();
+        const end = this.pos + length;
+        const events = [];
+
+        while (this.pos < end) {
+            const delta = this.readVarLen();
+            const eventType = this.bytes[this.pos];
+
+            if (eventType === 0xFF) {
+                // Meta event
+                this.pos++; // skip FF
+                const type = this.readUint8();
+                const len = this.readVarLen();
+                const data = this.readBytes(len);
+                events.push({ type: 'meta', metaType: type, delta, data, len });
+            } else if (eventType === 0xF0 || eventType === 0xF7) {
+                // SysEx event
+                this.pos++;
+                const len = this.readVarLen();
+                const data = this.readBytes(len);
+                events.push({ type: 'sysex', delta, data, len });
+            } else if (eventType === 0x00) {
+                // Running status - skip for now
+                // In a full implementation, track last status byte
+                const len = this.readVarLen();
+                if (len > 0) {
+                    const data = this.readBytes(len);
+                    events.push({ type: 'unknown', delta, data, len });
+                }
+            } else {
+                // MIDI event (note on, note off, etc.)
+                const status = eventType;
+                let data = [];
+
+                if ((status & 0xF0) !== 0xF0) {
+                    if (this.pos < this.bytes.length) {
+                        data.push(this.readUint8());
+                        if (status !== 0xA0 && status !== 0xD0) {
+                            data.push(this.readUint8());
+                        }
+                    }
+                } else {
+                    const len = this.readVarLen();
+                    data = this.readBytes(len);
+                }
+
+                events.push({ type: 'midi', status, delta, data });
+            }
+        }
+
+        return { events, length };
+    }
+
+    extractNotes(tracks) {
+        const notes = [];
+        let currentStatus = 0;
+
+        for (const track of tracks) {
+            for (const event of track.events) {
+                if (event.type !== 'midi') continue;
+
+                let status = event.status;
+                if (status < 0x80) {
+                    status = currentStatus;
+                } else {
+                    currentStatus = status;
+                }
+
+                const command = status & 0xF0;
+                const channel = status & 0x0F;
+
+                if (command === 0x90 && event.data.length >= 2) {
+                    // Note On
+                    const note = event.data[0];
+                    const velocity = event.data[1];
+                    if (velocity > 0) {
+                        notes.push({
+                            note,
+                            velocity,
+                            channel,
+                            startTime: event.delta,
+                            endTime: null,
+                            type: 'on'
+                        });
+                    }
+                } else if (command === 0x80 || (command === 0x90 && event.data.length >= 2 && event.data[1] === 0)) {
+                    // Note Off
+                    const note = event.data[0];
+                    // Find matching Note On
+                    const matchingNote = notes
+                        .filter(n => n.note === note && n.endTime === null && n.channel === channel)
+                        .pop();
+                    if (matchingNote) {
+                        matchingNote.endTime = event.delta;
+                    }
+                }
+            }
+        }
+
+        // Sort by start time and calculate durations
+        return notes
+            .filter(n => n.endTime !== null)
+            .map(n => ({
+                note: n.note,
+                velocity: n.velocity,
+                startTime: n.startTime,
+                endTime: n.endTime,
+                duration: n.endTime - n.startTime
+            }))
+            .sort((a, b) => a.startTime - b.startTime);
+    }
+
+    extractTempo(tracks) {
+        // Default tempo: 120 BPM
+        let tempo = 500000; // microseconds per beat (120 BPM)
+
+        for (const track of tracks) {
+            for (const event of track.events) {
+                if (event.type === 'meta' && event.metaType === 0x51 && event.data.length >= 3) {
+                    tempo = (event.data[0] << 16) | (event.data[1] << 8) | event.data[2];
+                    break;
+                }
+            }
+            if (tempo !== 500000) break;
+        }
+
+        return {
+            microsecondsPerBeat: tempo,
+            bpm: Math.round(60000000 / tempo)
+        };
+    }
+
+    extractTimeSignature(tracks) {
+        let timeSig = { numerator: 4, denominator: 4 };
+
+        for (const track of tracks) {
+            for (const event of track.events) {
+                if (event.type === 'meta' && event.metaType === 0x58 && event.data.length >= 4) {
+                    timeSig = {
+                        numerator: event.data[0],
+                        denominator: Math.pow(2, event.data[1]),
+                        clocksPerBeat: event.data[2],
+                        num32nds: event.data[3]
+                    };
+                    break;
+                }
+            }
+            if (timeSig.numerator !== 4) break;
+        }
+
+        return timeSig;
+    }
+
+    // ---- Low-level readers ----
+
+    readUint8() {
+        const val = this.bytes[this.pos++];
+        return val;
+    }
+
+    readUint16() {
+        const val = (this.bytes[this.pos] << 8) | this.bytes[this.pos + 1];
+        this.pos += 2;
+        return val;
+    }
+
+    readUint32() {
+        const val = (this.bytes[this.pos] << 24) | (this.bytes[this.pos + 1] << 16) |
+                    (this.bytes[this.pos + 2] << 8) | this.bytes[this.pos + 3];
+        this.pos += 4;
+        return val;
+    }
+
+    readVarLen() {
+        let value = 0;
+        let byte;
+        do {
+            byte = this.readUint8();
+            value = (value << 7) | (byte & 0x7F);
+        } while (byte & 0x80);
+        return value;
+    }
+
+    readString(length) {
+        let str = '';
+        for (let i = 0; i < length; i++) {
+            str += String.fromCharCode(this.bytes[this.pos++]);
+        }
+        return str;
+    }
+
+    readBytes(length) {
+        const data = [];
+        for (let i = 0; i < length; i++) {
+            data.push(this.readUint8());
+        }
+        return data;
+    }
+}
+
+// Note number to name mapping
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+function noteNumberToName(noteNumber) {
+    const octave = Math.floor(noteNumber / 12) - 1;
+    const name = NOTE_NAMES[noteNumber % 12];
+    return name + octave;
+}
+
+function noteNameToNumber(name) {
+    // e.g., "C4" -> 60, "A4" -> 69
+    const match = name.match(/^([A-G]#?)(-?\d)$/);
+    if (!match) return null;
+    const [, note, octave] = match;
+    const noteIndex = NOTE_NAMES.indexOf(note);
+    if (noteIndex === -1) return null;
+    return (parseInt(octave) + 1) * 12 + noteIndex;
+}
+
+
+
+// ---- js/difficulty-engine.js ----
+// Difficulty Scoring Engine
+// Analyzes MIDI songs and assigns difficulty scores for curriculum ordering
+
+class DifficultyEngine {
+    static score(song) {
+        const notes = song.notes;
+        if (notes.length === 0) return { total: 0, breakdown: {}, level: 1, concepts: [] };
+
+        const range = this.calculateNoteRange(notes);
+        const rhythm = this.calculateRhythmComplexity(notes);
+        const coordination = this.calculateHandCoordination(notes);
+        const tempo = this.calculateTempoDifficulty(song.tempo);
+        const technique = this.calculateTechniqueDifficulty(notes);
+
+        const total = Math.min(100,
+            range.score * 0.25 +
+            rhythm.score * 0.25 +
+            coordination.score * 0.2 +
+            tempo.score * 0.15 +
+            technique.score * 0.15
+        );
+
+        return {
+            total: Math.round(total),
+            breakdown: {
+                range: Math.round(range.score),
+                rhythm: Math.round(rhythm.score),
+                coordination: Math.round(coordination.score),
+                tempo: Math.round(tempo.score),
+                technique: Math.round(technique.score)
+            },
+            level: this.scoreToLevel(total),
+            concepts: this.identifyConcepts(notes, song.tempo, range, rhythm, coordination)
+        };
+    }
+
+    static calculateNoteRange(notes) {
+        const noteNumbers = notes.map(n => n.note);
+        const min = Math.min(...noteNumbers);
+        const max = Math.max(...noteNumbers);
+        const range = max - min;
+
+        let score;
+        if (range <= 7) score = 10;
+        else if (range <= 12) score = 25;
+        else if (range <= 19) score = 45;
+        else if (range <= 27) score = 70;
+        else score = 100;
+
+        return { score, range, min, max };
+    }
+
+    static calculateRhythmComplexity(notes) {
+        if (notes.length === 0) return { score: 0, details: {} };
+
+        const durations = notes.map(n => n.duration);
+        const uniqueDurations = new Set(durations);
+
+        let syncopatedCount = 0;
+        for (const note of notes) {
+            const beat = note.startTime % 480;
+            if (beat !== 0 && beat !== 240) syncopatedCount++;
+        }
+        const syncopationRatio = syncopatedCount / notes.length;
+
+        let score = 20;
+        score += uniqueDurations.size * 10;
+        score += syncopationRatio * 40;
+        score = Math.min(100, Math.max(0, score));
+
+        return { score, details: { uniqueDurations: uniqueDurations.size, syncopationRatio: Math.round(syncopationRatio * 100) / 100 } };
+    }
+
+    static calculateHandCoordination(notes) {
+        if (notes.length === 0) return { score: 0, details: {} };
+
+        let maxSimultaneous = 1;
+        for (let i = 0; i < notes.length; i++) {
+            let simultaneous = 1;
+            for (let j = i + 1; j < notes.length; j++) {
+                if (notes[j].startTime <= notes[i].endTime && notes[j].endTime >= notes[i].startTime) {
+                    simultaneous++;
+                }
+            }
+            maxSimultaneous = Math.max(maxSimultaneous, simultaneous);
+        }
+
+        let handCrossing = 0;
+        for (let i = 1; i < notes.length; i++) {
+            if (Math.abs(notes[i].note - notes[i - 1].note) > 12) handCrossing++;
+        }
+
+        let score = 10 + (maxSimultaneous - 1) * 15 + handCrossing * 5;
+        score = Math.min(100, Math.max(0, score));
+
+        return { score, details: { maxSimultaneous: Math.min(maxSimultaneous, 10), handCrossing } };
+    }
+
+    static calculateTempoDifficulty(tempo) {
+        const bpm = tempo.bpm;
+        let score;
+        if (bpm <= 60) score = 5;
+        else if (bpm <= 80) score = 20;
+        else if (bpm <= 100) score = 40;
+        else if (bpm <= 120) score = 60;
+        else if (bpm <= 140) score = 80;
+        else score = 100;
+        return { score, bpm };
+    }
+
+    static calculateTechniqueDifficulty(notes) {
+        if (notes.length < 2) return { score: 0, details: {} };
+
+        let maxConsecutive = 1, currentRun = 1;
+        for (let i = 1; i < notes.length; i++) {
+            if (Math.abs(notes[i].note - notes[i - 1].note) <= 2) {
+                currentRun++;
+                maxConsecutive = Math.max(maxConsecutive, currentRun);
+            } else {
+                currentRun = 1;
+            }
+        }
+
+        return { score: Math.min(100, 10 + maxConsecutive * 3), details: { maxConsecutive } };
+    }
+
+    static scoreToLevel(score) {
+        if (score <= 20) return 1;
+        if (score <= 35) return 2;
+        if (score <= 50) return 3;
+        if (score <= 70) return 4;
+        return 5;
+    }
+
+    static identifyConcepts(notes, tempo, range, rhythm, coordination) {
+        const concepts = [];
+        if (notes.length > 0) concepts.push('singleNotes');
+        if (range.range > 7) concepts.push('wideRange');
+        if (coordination.details.maxSimultaneous > 1) concepts.push('chords');
+        if (coordination.details.handCrossing > 0) concepts.push('handCrossing');
+        if (rhythm.details.syncopationRatio > 0.2) concepts.push('syncopation');
+        if (tempo.bpm > 100) concepts.push('fastTempo');
+        return [...new Set(concepts)];
+    }
+
+    static conceptInfo = {
+        singleNotes: { name: 'Single Notes', icon: '🎵', description: 'Playing individual notes' },
+        wideRange: { name: 'Wide Range', icon: '🎹', description: 'Notes across the keyboard' },
+        chords: { name: 'Chords', icon: '🎶', description: 'Multiple notes together' },
+        handCrossing: { name: 'Hand Crossing', icon: '🤝', description: 'Moving hands across keyboard' },
+        syncopation: { name: 'Syncopation', icon: '🥁', description: 'Off-beat rhythms' },
+        fastTempo: { name: 'Fast Tempo', icon: '⚡', description: 'Playing at faster speeds' }
+    };
+}
+
+
+
+// ---- js/synth.js ----
+// Piano Synth Engine using Tone.js
+// Provides realistic-sounding piano audio playback
+
+class PianoSynth {
+    constructor() {
+        this.synth = null;
+        this.initialized = false;
+    }
+
+    async init() {
+        if (this.initialized) return;
+
+        // Create a polyphonic synth with piano-like characteristics
+        this.synth = new Tone.PolySynth(Tone.Synth, {
+            maxPolyphony: 8,
+            oscillator: { type: 'triangle' },
+            envelope: {
+                attack: 0.005,
+                decay: 0.3,
+                sustain: 0.1,
+                release: 1.5
+            }
+        }).toDestination();
+
+        // Add reverb for a more natural sound
+        this.reverb = new Tone.Reverb({
+            decay: 2,
+            wet: 0.15
+        }).toDestination();
+
+        this.synth.connect(this.reverb);
+
+        await Tone.start();
+        this.initialized = true;
+    }
+
+    /**
+     * Play a single note
+     * @param {number} noteNumber - MIDI note number (48-84)
+     * @param {string} duration - Tone.js duration string (e.g., '4n', '8n')
+     * @param {number} time - When to play (Tone.Transport time)
+     * @param {number} velocity - 0-1
+     */
+    playNote(noteNumber, duration = '4n', time = 0, velocity = 0.7) {
+        if (!this.initialized) return;
+        const noteName = noteNumberToName(noteNumber);
+        this.synth.triggerAttackRelease(noteName, duration, time, velocity);
+    }
+
+    /**
+     * Play a sequence of notes from parsed MIDI data
+     * @param {MidiSong} song
+     */
+    async playSong(song) {
+        if (!this.initialized) await this.init();
+
+        const notes = song.notes;
+        if (notes.length === 0) return;
+
+        // Calculate note duration mapping from ticks
+        const tickToBeats = 1 / song.header.timeDivision;
+        const beatToSeconds = 60 / song.tempo.bpm;
+        const tickToSeconds = tickToBeats * beatToSeconds;
+
+        Tone.Transport.cancel();
+        Tone.Transport.start();
+
+        for (const note of notes) {
+            const start = note.startTime * tickToSeconds;
+            const dur = note.duration * tickToSeconds;
+            const duration = this.durationFromSeconds(dur);
+            const velocity = note.velocity / 127;
+
+            this.playNote(note.note, duration, start, velocity);
+        }
+
+        // Stop after the last note
+        const lastNote = notes[notes.length - 1];
+        const endTime = lastNote.endTime * tickToSeconds + 1;
+        setTimeout(() => Tone.Transport.stop(), endTime * 1000);
+
+        return {
+            stop: () => Tone.Transport.stop(),
+            duration: endTime
+        };
+    }
+
+    /**
+     * Convert seconds to nearest Tone.js duration string
+     */
+    durationFromSeconds(seconds) {
+        if (seconds >= 2) return '1n';
+        if (seconds >= 1) return '2n';
+        if (seconds >= 0.5) return '4n';
+        if (seconds >= 0.25) return '8n';
+        if (seconds >= 0.125) return '16n';
+        return '32n';
+    }
+
+    /**
+     * Play a single note for feedback (correct/wrong)
+     */
+    playFeedback(correct) {
+        if (!this.initialized) return;
+        const synth = new Tone.Synth().toDestination();
+        if (correct) {
+            synth.triggerAttackRelease('E5', '8n');
+            setTimeout(() => synth.triggerAttackRelease('G5', '8n'), 100);
+        } else {
+            synth.triggerAttackRelease('A2', '8n');
+        }
+    }
+
+    dispose() {
+        if (this.synth) {
+            this.synth.dispose();
+            this.synth = null;
+        }
+        if (this.reverb) {
+            this.reverb.dispose();
+            this.reverb = null;
+        }
+        this.initialized = false;
+    }
+}
+
+
+
+// ---- js/songs.js ----
+// Sample Song Data with embedded minimal MIDI (base64-encoded)
+// In production, these would be real MIDI files from /midi/ directory
+
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+function noteNumberToName(noteNumber) {
+    const octave = Math.floor(noteNumber / 12) - 1;
+    return NOTE_NAMES[noteNumber % 12] + octave;
+}
+
+// Build minimal MIDI from note sequences for demo purposes
+function buildMinimalMidi(notes, tempoBpm = 120, timeDivision = 480) {
+    // This generates a minimal valid MIDI file from an array of { note, startTime, duration, velocity }
+    const events = [];
+
+    // Add tempo event
+    const tempoMicro = Math.round(60000000 / tempoBpm);
+    const tempoBytes = [
+        (tempoMicro >> 16) & 0xFF,
+        (tempoMicro >> 8) & 0xFF,
+        tempoMicro & 0xFF
+    ];
+
+    for (const n of notes) {
+        events.push({
+            delta: n.startTime,
+            type: 'noteOn',
+            channel: 0,
+            note: n.note,
+            velocity: n.velocity || 80
+        });
+        events.push({
+            delta: n.startTime + n.duration,
+            type: 'noteOff',
+            channel: 0,
+            note: n.note,
+            velocity: 0
+        });
+    }
+
+    // Sort by delta time
+    events.sort((a, b) => a.delta - b.delta);
+
+    // Build the binary MIDI file
+    const chunks = [];
+
+    // Write variable-length integer
+    function writeVarLen(value) {
+        const bytes = [];
+        let v = value;
+        bytes.push(v & 0x7F);
+        while (v > 0x7F) {
+            v >>= 7;
+            bytes.unshift((v & 0x7F) | 0x80);
+        }
+        return bytes;
+    }
+
+    // Build track data
+    let trackData = [];
+
+    // Tempo meta event at delta 0
+    trackData.push(...writeVarLen(0));
+    trackData.push(0xFF, 0x51, 0x03, ...tempoBytes);
+
+    // Time signature 4/4
+    trackData.push(...writeVarLen(0));
+    trackData.push(0xFF, 0x58, 0x04, 0x04, 0x02, 0x50, 0x08);
+
+    for (const event of events) {
+        trackData.push(...writeVarLen(event.delta));
+        if (event.type === 'noteOn') {
+            trackData.push(0x90, event.note, event.velocity);
+        } else {
+            trackData.push(0x80, event.note, 0);
+        }
+    }
+
+    // Track end
+    trackData.push(...writeVarLen(0));
+    trackData.push(0xFF, 0x2F, 0x00);
+
+    const trackChunk = new Uint8Array(8 + trackData.length);
+    const view = new DataView(trackChunk.buffer);
+    // "MTrk"
+    trackChunk[0] = 0x4D; trackChunk[1] = 0x54; trackChunk[2] = 0x72; trackChunk[3] = 0x6B;
+    view.setUint32(4, trackData.length);
+    trackChunk.set(new Uint8Array(trackData), 8);
+
+    // Header chunk
+    const headerChunk = new Uint8Array(14);
+    const headerView = new DataView(headerChunk.buffer);
+    headerChunk[0] = 0x4D; headerChunk[1] = 0x54; headerChunk[2] = 0x68; headerChunk[3] = 0x64; // "MThd"
+    headerView.setUint32(4, 6); // length
+    headerView.setUint16(8, 1); // format 1
+    headerView.setUint16(10, 1); // 1 track
+    headerView.setUint16(12, timeDivision); // ticks per beat
+
+    // Combine
+    const midiData = new Uint8Array(headerChunk.length + trackChunk.length);
+    midiData.set(headerChunk, 0);
+    midiData.set(trackChunk, headerChunk.length);
+
+    return midiData;
+}
+
+function midiToBase64(midiData) {
+    let binary = '';
+    for (let i = 0; i < midiData.length; i++) {
+        binary += String.fromCharCode(midiData[i]);
+    }
+    return btoa(binary);
+}
+
+// Define sample songs with note data
+const SONG_DEFS = [
+    {
+        id: 'twinkle',
+        name: 'Twinkle Twinkle Little Star',
+        icon: '⭐',
+        description: 'A classic nursery rhyme',
+        tempo: 90,
+        notes: [
+            { note: 60, startTime: 0, duration: 480, velocity: 80 },   // C4
+            { note: 60, startTime: 480, duration: 480, velocity: 80 },  // C4
+            { note: 67, startTime: 960, duration: 480, velocity: 80 },  // G4
+            { note: 67, startTime: 1440, duration: 480, velocity: 80 }, // G4
+            { note: 69, startTime: 1920, duration: 480, velocity: 80 }, // A4
+            { note: 69, startTime: 2400, duration: 480, velocity: 80 }, // A4
+            { note: 67, startTime: 2880, duration: 960, velocity: 80 }, // G4
+            { note: 65, startTime: 3840, duration: 480, velocity: 80 }, // F4
+            { note: 65, startTime: 4320, duration: 480, velocity: 80 }, // F4
+            { note: 64, startTime: 4800, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 5280, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 5760, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 6240, duration: 480, velocity: 80 }, // D4
+            { note: 60, startTime: 6720, duration: 960, velocity: 80 }, // C4
+        ]
+    },
+    {
+        id: 'mary',
+        name: 'Mary Had a Little Lamb',
+        icon: '🐑',
+        description: 'A gentle, simple melody',
+        tempo: 100,
+        notes: [
+            { note: 64, startTime: 0, duration: 480, velocity: 80 },   // E4
+            { note: 62, startTime: 480, duration: 480, velocity: 80 },  // D4
+            { note: 60, startTime: 960, duration: 480, velocity: 80 },  // C4
+            { note: 62, startTime: 1440, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 1920, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 2400, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 2880, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 3360, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 3840, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 4320, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 4800, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 5280, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 5760, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 6240, duration: 240, velocity: 80 }, // D4
+            { note: 60, startTime: 6480, duration: 240, velocity: 80 }, // C4
+            { note: 62, startTime: 6720, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 7200, duration: 960, velocity: 80 }, // D4
+        ]
+    },
+    {
+        id: 'o-dear',
+        name: 'Oh! Susanna',
+        icon: '🎶',
+        description: 'A cheerful folk song',
+        tempo: 110,
+        notes: [
+            { note: 67, startTime: 0, duration: 480, velocity: 80 },   // G4
+            { note: 69, startTime: 480, duration: 480, velocity: 80 },  // A4
+            { note: 72, startTime: 960, duration: 480, velocity: 80 },  // C5
+            { note: 67, startTime: 1440, duration: 960, velocity: 80 }, // G4
+            { note: 69, startTime: 2400, duration: 240, velocity: 80 }, // A4
+            { note: 67, startTime: 2640, duration: 480, velocity: 80 }, // G4
+            { note: 64, startTime: 3120, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 3600, duration: 480, velocity: 80 }, // D4
+            { note: 60, startTime: 4080, duration: 480, velocity: 80 }, // C4
+            { note: 62, startTime: 4560, duration: 960, velocity: 80 }, // D4
+            { note: 64, startTime: 5520, duration: 240, velocity: 80 }, // E4
+            { note: 67, startTime: 5760, duration: 480, velocity: 80 }, // G4
+            { note: 69, startTime: 6240, duration: 960, velocity: 80 }, // A4
+            { note: 67, startTime: 7200, duration: 240, velocity: 80 }, // G4
+            { note: 65, startTime: 7440, duration: 480, velocity: 80 }, // F4
+            { note: 64, startTime: 7920, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 8400, duration: 960, velocity: 80 }, // D4
+        ]
+    },
+    {
+        id: 'hot-cross',
+        name: 'Hot Cross Buns',
+        icon: '🍞',
+        description: 'Three notes, lots of fun!',
+        tempo: 100,
+        notes: [
+            { note: 60, startTime: 0, duration: 480, velocity: 80 },   // C4
+            { note: 60, startTime: 480, duration: 480, velocity: 80 },  // C4
+            { note: 60, startTime: 960, duration: 480, velocity: 80 },  // C4
+            { note: 62, startTime: 1440, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 1920, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 2400, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 2880, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 3360, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 3840, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 4320, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 4800, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 5280, duration: 480, velocity: 80 }, // D4
+            { note: 60, startTime: 5760, duration: 480, velocity: 80 }, // C4
+            { note: 60, startTime: 6240, duration: 480, velocity: 80 }, // C4
+            { note: 60, startTime: 6720, duration: 480, velocity: 80 }, // C4
+            { note: 62, startTime: 7200, duration: 480, velocity: 80 }, // D4
+            { note: 62, startTime: 7680, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 8160, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 8640, duration: 960, velocity: 80 }, // E4
+        ]
+    },
+    {
+        id: 'jingle',
+        name: 'Jingle Bells',
+        icon: '🔔',
+        description: 'A festive holiday classic',
+        tempo: 130,
+        notes: [
+            { note: 65, startTime: 0, duration: 240, velocity: 80 },   // F4
+            { note: 65, startTime: 240, duration: 240, velocity: 80 },  // F4
+            { note: 65, startTime: 480, duration: 480, velocity: 80 },  // F4
+            { note: 65, startTime: 960, duration: 240, velocity: 80 },  // F4
+            { note: 65, startTime: 1200, duration: 240, velocity: 80 }, // F4
+            { note: 65, startTime: 1440, duration: 480, velocity: 80 }, // F4
+            { note: 65, startTime: 1920, duration: 240, velocity: 80 }, // F4
+            { note: 67, startTime: 2160, duration: 240, velocity: 80 }, // G4
+            { note: 64, startTime: 2400, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 2880, duration: 240, velocity: 80 }, // D4
+            { note: 60, startTime: 3120, duration: 480, velocity: 80 }, // C4
+            { note: 67, startTime: 3840, duration: 240, velocity: 80 }, // G4
+            { note: 67, startTime: 4080, duration: 240, velocity: 80 }, // G4
+            { note: 67, startTime: 4320, duration: 480, velocity: 80 }, // G4
+            { note: 67, startTime: 4800, duration: 240, velocity: 80 }, // G4
+            { note: 69, startTime: 5040, duration: 240, velocity: 80 }, // A4
+            { note: 67, startTime: 5280, duration: 240, velocity: 80 }, // G4
+            { note: 65, startTime: 5520, duration: 240, velocity: 80 }, // F4
+            { note: 64, startTime: 5760, duration: 240, velocity: 80 }, // E4
+            { note: 65, startTime: 6000, duration: 480, velocity: 80 }, // F4
+            { note: 62, startTime: 6720, duration: 240, velocity: 80 }, // D4
+            { note: 62, startTime: 6960, duration: 240, velocity: 80 }, // D4
+            { note: 62, startTime: 7200, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 7680, duration: 240, velocity: 80 }, // E4
+            { note: 67, startTime: 7920, duration: 240, velocity: 80 }, // G4
+            { note: 69, startTime: 8160, duration: 480, velocity: 80 }, // A4
+            { note: 71, startTime: 8640, duration: 240, velocity: 80 }, // B4
+            { note: 69, startTime: 8880, duration: 480, velocity: 80 }, // A4
+            { note: 67, startTime: 9360, duration: 240, velocity: 80 }, // G4
+            { note: 65, startTime: 9600, duration: 240, velocity: 80 }, // F4
+            { note: 64, startTime: 9840, duration: 480, velocity: 80 }, // E4
+            { note: 65, startTime: 10320, duration: 960, velocity: 80 }, // F4
+        ]
+    },
+    {
+        id: 'ode-to-joy',
+        name: 'Ode to Joy',
+        icon: '🎵',
+        description: "Beethoven's joyful melody",
+        tempo: 110,
+        notes: [
+            { note: 64, startTime: 0, duration: 480, velocity: 80 },   // E4
+            { note: 64, startTime: 480, duration: 480, velocity: 80 },  // E4
+            { note: 65, startTime: 960, duration: 480, velocity: 80 },  // F4
+            { note: 67, startTime: 1440, duration: 480, velocity: 80 }, // G4
+            { note: 67, startTime: 1920, duration: 480, velocity: 80 }, // G4
+            { note: 65, startTime: 2400, duration: 480, velocity: 80 }, // F4
+            { note: 64, startTime: 2880, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 3360, duration: 480, velocity: 80 }, // D4
+            { note: 60, startTime: 3840, duration: 480, velocity: 80 }, // C4
+            { note: 60, startTime: 4320, duration: 480, velocity: 80 }, // C4
+            { note: 62, startTime: 4800, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 5280, duration: 960, velocity: 80 }, // E4
+            { note: 64, startTime: 6240, duration: 240, velocity: 80 }, // E4
+            { note: 62, startTime: 6480, duration: 960, velocity: 80 }, // D4
+            { note: 62, startTime: 7440, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 7920, duration: 480, velocity: 80 }, // E4
+            { note: 67, startTime: 8400, duration: 480, velocity: 80 }, // G4
+            { note: 67, startTime: 8880, duration: 480, velocity: 80 }, // G4
+            { note: 65, startTime: 9360, duration: 480, velocity: 80 }, // F4
+            { note: 64, startTime: 9840, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 10320, duration: 480, velocity: 80 }, // D4
+            { note: 60, startTime: 10800, duration: 480, velocity: 80 }, // C4
+            { note: 60, startTime: 11280, duration: 480, velocity: 80 }, // C4
+            { note: 62, startTime: 11760, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 12240, duration: 960, velocity: 80 }, // E4
+            { note: 62, startTime: 13200, duration: 240, velocity: 80 }, // D4
+            { note: 62, startTime: 13440, duration: 960, velocity: 80 }, // D4
+            { note: 60, startTime: 14400, duration: 480, velocity: 80 }, // C4
+            { note: 60, startTime: 14880, duration: 480, velocity: 80 }, // C4
+            { note: 62, startTime: 15360, duration: 480, velocity: 80 }, // D4
+            { note: 64, startTime: 15840, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 16320, duration: 480, velocity: 80 }, // E4
+            { note: 64, startTime: 16800, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 17280, duration: 240, velocity: 80 }, // D4
+            { note: 62, startTime: 17520, duration: 240, velocity: 80 }, // D4
+            { note: 64, startTime: 17760, duration: 480, velocity: 80 }, // E4
+            { note: 62, startTime: 18240, duration: 480, velocity: 80 }, // D4
+            { note: 60, startTime: 18720, duration: 960, velocity: 80 }, // C4
+        ]
+    },
+];
+
+// Generate MIDI data and build song objects
+function buildSongs() {
+    const songs = SONG_DEFS.map(def => {
+        const midiData = buildMinimalMidi(def.notes, def.tempo);
+        return {
+            id: def.id,
+            name: def.name,
+            icon: def.icon,
+            description: def.description,
+            midiData: midiToBase64(midiData),
+            notes: def.notes,
+            tempo: def.tempo
+        };
+    });
+
+    // Score and sort by difficulty
+    const scoredSongs = songs.map(song => {
+        const pseudoSong = {
+            header: { timeDivision: 480 },
+            tempo: { bpm: song.tempo },
+            notes: song.notes
+        };
+        const difficulty = DifficultyEngine.score(pseudoSong);
+        return { ...song, difficulty };
+    });
+
+    scoredSongs.sort((a, b) => a.difficulty.total - b.difficulty.total);
+
+    return scoredSongs;
+}
+
+
+
+// ---- js/activities.js ----
+// Activity Engine - Generates learning activities from parsed songs
+// Activities: Note Recognition, Rhythm Practice, Sight Reading, Play Along
+
+class ActivityEngine {
+    static generateActivities(song) {
+        const notes = song.notes;
+        if (notes.length === 0) return [];
+
+        const activities = [];
+
+        // Always include Note Recognition
+        activities.push(this.createNoteRecognition(song));
+
+        // Include Rhythm Practice if there's rhythmic variety
+        if (new Set(notes.map(n => n.duration)).size > 1) {
+            activities.push(this.createRhythmPractice(song));
+        }
+
+        // Include Sight Reading
+        activities.push(this.createSightReading(song));
+
+        // Include Play Along
+        activities.push(this.createPlayAlong(song));
+
+        return activities;
+    }
+
+    static createNoteRecognition(song) {
+        const notes = song.notes;
+        const uniqueNotes = [...new Set(notes.map(n => n.note))];
+        const steps = uniqueNotes.map(note => ({
+            targetNote: note,
+            targetName: noteNumberToName(note)
+        }));
+
+        return {
+            id: 'note-recognition',
+            name: 'Note Recognition',
+            icon: '🎯',
+            description: 'Learn to identify each note in the song',
+            steps,
+            totalSteps: steps.length
+        };
+    }
+
+    static createRhythmPractice(song) {
+        const notes = song.notes;
+        const rhythmSteps = [];
+        let i = 0;
+        while (i < notes.length) {
+            const groupSize = Math.min(4, notes.length - i);
+            rhythmSteps.push({
+                notes: notes.slice(i, i + groupSize).map(n => ({
+                    note: n.note,
+                    duration: n.duration,
+                    name: noteNumberToName(n.note)
+                }))
+            });
+            i += groupSize;
+        }
+
+        return {
+            id: 'rhythm-practice',
+            name: 'Rhythm Practice',
+            icon: '🥁',
+            description: 'Tap along with the rhythm of the song',
+            steps: rhythmSteps,
+            totalSteps: rhythmSteps.length
+        };
+    }
+
+    static createSightReading(song) {
+        const notes = song.notes;
+        const uniqueNotes = [...new Set(notes.map(n => n.note))];
+        const noteNames = NOTE_NAMES;
+
+        // Generate multiple-choice questions
+        const steps = uniqueNotes.map(note => {
+            const correct = noteNumberToName(note);
+            const wrongAnswers = [];
+            while (wrongAnswers.length < 3) {
+                const randomNote = noteNames[Math.floor(Math.random() * 12)];
+                const octave = Math.floor(note / 12) - 1 + Math.floor(Math.random() * 3) - 1;
+                const wrong = randomNote + octave;
+                if (wrong !== correct && !wrongAnswers.includes(wrong)) {
+                    wrongAnswers.push(wrong);
+                }
+            }
+            const options = [...wrongAnswers, correct].sort(() => Math.random() - 0.5);
+
+            return {
+                targetNote: note,
+                targetName: correct,
+                options
+            };
+        });
+
+        return {
+            id: 'sight-reading',
+            name: 'Sight Reading',
+            icon: '👀',
+            description: 'Read and identify notes at a glance',
+            steps,
+            totalSteps: steps.length
+        };
+    }
+
+    static createPlayAlong(song) {
+        const notes = song.notes;
+
+        return {
+            id: 'play-along',
+            name: 'Play Along',
+            icon: '🎹',
+            description: 'Play the song note by note',
+            steps: notes.map(n => ({
+                targetNote: n.note,
+                targetName: noteNumberToName(n.note),
+                duration: n.duration
+            })),
+            totalSteps: notes.length
+        };
+    }
+}
+
+
+
+// ---- js/app.js ----
+// Piano Learning Adventure - Main Application
+// Ties together MIDI parsing, difficulty scoring, synth, and activities
+
+class PianoApp {
+    constructor() {
+        this.songs = [];
+        this.currentSong = null;
+        this.currentActivity = null;
+        this.currentStep = 0;
+        this.synth = new PianoSynth();
+        this.progress = this.loadProgress();
+        this.pianoKeyMin = 48; // C3
+        this.pianoKeyMax = 84; // C6
+    }
+
+    async init() {
+        this.songs = buildSongs();
+        this.renderHome();
+        this.hideLoading();
+    }
+
+    // ---- Progress Management ----
+
+    loadProgress() {
+        try {
+            const saved = localStorage.getItem('piano-progress');
+            return saved ? JSON.parse(saved) : { completedSongs: [], stars: 0, activityStars: {} };
+        } catch { return { completedSongs: [], stars: 0, activityStars: {} }; }
+    }
+
+    saveProgress() {
+        localStorage.setItem('piano-progress', JSON.stringify(this.progress));
+    }
+
+    // ---- Screen Navigation ----
+
+    showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    hideLoading() {
+        setTimeout(() => this.showScreen('home-screen'), 2200);
+    }
+
+    goHome() {
+        this.showScreen('home-screen');
+        this.renderHome();
+    }
+
+    goToSong() {
+        this.showScreen('song-screen');
+        this.renderSong();
+    }
+
+    // ---- Home Screen ----
+
+    renderHome() {
+        // Update stats
+        document.getElementById('total-stars').textContent = this.progress.stars;
+        document.getElementById('songs-complete').textContent = this.progress.completedSongs.length;
+
+        const level = Math.min(5, Math.max(1, Math.floor(this.progress.stars / 5) + 1));
+        document.getElementById('current-level').textContent = 'Level ' + level;
+
+        const pct = this.songs.length > 0
+            ? Math.round((this.progress.completedSongs.length / this.songs.length) * 100)
+            : 0;
+        document.getElementById('overall-progress').style.width = pct + '%';
+
+        // Songs grid
+        const list = document.getElementById('songs-list');
+        list.innerHTML = '';
+
+        this.songs.forEach((song, i) => {
+            const completed = this.progress.completedSongs.includes(song.id);
+            const unlocked = i === 0 || this.progress.completedSongs.includes(this.songs[i - 1].id);
+            const card = document.createElement('div');
+            card.className = 'song-card' + (completed ? ' completed' : '') + (!unlocked ? ' locked' : '');
+            card.innerHTML = `
+                <div class="song-card-header">
+                    <span class="song-icon">${song.icon}</span>
+                    <div>
+                        <div class="song-card-title">${song.name}</div>
+                        <div class="song-card-level">Level ${song.difficulty.level} · ${song.difficulty.total} pts</div>
+                    </div>
+                </div>
+                <div class="song-card-concepts">
+                    ${song.difficulty.concepts.slice(0, 3).map(c =>
+                        `<span class="concept-tag">${DifficultyEngine.conceptInfo[c]?.icon || ''} ${DifficultyEngine.conceptInfo[c]?.name || c}</span>`
+                    ).join('')}
+                </div>
+            `;
+            if (unlocked) {
+                card.onclick = () => this.openSong(song);
+            }
+            list.appendChild(card);
+        });
+
+        // Concepts grid
+        this.renderConcepts();
+    }
+
+    renderConcepts() {
+        const list = document.getElementById('concepts-list');
+        list.innerHTML = '';
+        const allConcepts = new Set();
+        this.songs.forEach(s => s.difficulty.concepts.forEach(c => allConcepts.add(c)));
+
+        allConcepts.forEach(key => {
+            const info = DifficultyEngine.conceptInfo[key];
+            if (!info) return;
+            const mastered = this.songs.some(s =>
+                s.difficulty.concepts.includes(key) && this.progress.completedSongs.includes(s.id)
+            );
+            const card = document.createElement('div');
+            card.className = 'concept-card' + (mastered ? ' mastered' : '');
+            card.innerHTML = `
+                <div class="concept-icon">${info.icon}</div>
+                <div class="concept-name">${info.name}</div>
+                <div class="concept-status">${mastered ? '✓ Mastered' : 'Learning'}</div>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    // ---- Song Screen ----
+
+    openSong(song) {
+        this.currentSong = song;
+        this.showScreen('song-screen');
+        this.renderSong();
+    }
+
+    renderSong() {
+        if (!this.currentSong) return;
+        const song = this.currentSong;
+
+        document.getElementById('song-title').textContent = song.name;
+        document.getElementById('song-level').textContent = 'Level ' + song.difficulty.level;
+
+        // Build piano display
+        this.buildPianoDisplay('piano-display', song);
+
+        // Build activities
+        const activities = ActivityEngine.generateActivities(song);
+        const list = document.getElementById('activities-list');
+        list.innerHTML = '';
+
+        activities.forEach(activity => {
+            const key = song.id + '-' + activity.id;
+            const stars = this.progress.activityStars[key] || 0;
+            const completed = stars > 0;
+            const card = document.createElement('div');
+            card.className = 'activity-card' + (completed ? ' completed' : '');
+            card.innerHTML = `
+                <div class="activity-icon">${activity.icon}</div>
+                <div class="activity-info">
+                    <div class="activity-name">${activity.name}</div>
+                    <div class="activity-desc">${activity.description}</div>
+                    <div class="activity-stars">
+                        ${[1, 2, 3].map(s => `<span class="activity-star ${s <= stars ? 'earned' : 'empty'}">⭐</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            card.onclick = () => this.startActivity(activity);
+            list.appendChild(card);
+        });
+    }
+
+    async playSong() {
+        if (!this.currentSong) return;
+        await this.synth.init();
+        const songData = {
+            header: { timeDivision: 480 },
+            tempo: { bpm: this.currentSong.tempo || 120 },
+            notes: this.currentSong.notes
+        };
+        this.synth.playSong(songData);
+    }
+
+    // ---- Piano Keyboard ----
+
+    buildPianoDisplay(containerId, song) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        container.className = 'piano-keyboard';
+
+        const minNote = Math.max(this.pianoKeyMin, Math.min(...song.notes.map(n => n.note)) - 2);
+        const maxNote = Math.min(this.pianoKeyMax, Math.max(...song.notes.map(n => n.note)) + 2);
+
+        const whiteNotes = [0, 2, 4, 5, 7, 9, 11]; // C, D, E, F, G, A, B
+        const blackNotes = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
+
+        let whiteIndex = 0;
+        for (let note = minNote; note <= maxNote; note++) {
+            const noteInOctave = note % 12;
+            const isBlack = blackNotes.includes(noteInOctave);
+
+            if (!isBlack) {
+                const key = document.createElement('div');
+                key.className = 'piano-key-white';
+                key.dataset.note = note;
+
+                const label = document.createElement('span');
+                label.className = 'note-label';
+                label.textContent = noteNumberToName(note);
+                key.appendChild(label);
+
+                key.onclick = () => this.onPianoKeyClick(note, key);
+                container.appendChild(key);
+                whiteIndex++;
+            }
+        }
+
+        // Add black keys
+        whiteIndex = 0;
+        for (let note = minNote; note <= maxNote; note++) {
+            const noteInOctave = note % 12;
+            if (blackNotes.includes(noteInOctave)) {
+                const key = document.createElement('div');
+                key.className = 'piano-key-black';
+                key.dataset.note = note;
+                key.style.left = (whiteIndex * 50 - 16) + 'px';
+                key.onclick = () => this.onPianoKeyClick(note, key);
+                container.appendChild(key);
+            } else {
+                whiteIndex++;
+            }
+        }
+    }
+
+    async onPianoKeyClick(note, element) {
+        if (!this.synth.initialized) await this.synth.init();
+        const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
+        synth.triggerAttackRelease(noteNumberToName(note), '8n');
+
+        element.classList.add('active');
+        setTimeout(() => element.classList.remove('active'), 200);
+
+        // Check if we're in an activity
+        if (this.currentActivity && this.currentStep < this.currentActivity.steps.length) {
+            const step = this.currentActivity.steps[this.currentStep];
+            if (step.targetNote === note) {
+                element.classList.add('correct');
+                this.synth.playFeedback(true);
+                this.advanceStep();
+            } else {
+                element.classList.add('wrong');
+                this.synth.playFeedback(false);
+            }
+            setTimeout(() => {
+                element.classList.remove('correct', 'wrong');
+            }, 500);
+        }
+    }
+
+    // ---- Activities ----
+
+    startActivity(activity) {
+        this.currentActivity = activity;
+        this.currentStep = 0;
+        this.showScreen('activity-screen');
+        this.renderActivity();
+    }
+
+    renderActivity() {
+        if (!this.currentActivity) return;
+        const activity = this.currentActivity;
+        const step = activity.steps[this.currentStep];
+
+        document.getElementById('activity-title').textContent = activity.name;
+        document.getElementById('current-step').textContent = this.currentStep + 1;
+        document.getElementById('total-steps').textContent = activity.totalSteps;
+
+        const content = document.getElementById('activity-content');
+        content.innerHTML = '';
+
+        switch (activity.id) {
+            case 'note-recognition':
+                this.renderNoteRecognition(content, step, activity);
+                break;
+            case 'rhythm-practice':
+                this.renderRhythmPractice(content, step, activity);
+                break;
+            case 'sight-reading':
+                this.renderSightReading(content, step, activity);
+                break;
+            case 'play-along':
+                this.renderPlayAlong(content, step, activity);
+                break;
+        }
+    }
+
+    renderNoteRecognition(container, step, activity) {
+        container.innerHTML = `
+            <div class="note-recognition">
+                <div class="activity-instructions">
+                    <h3>Find the note ${step.targetName}</h3>
+                    <p>Click the correct key on the piano below</p>
+                </div>
+                <div class="note-display">${step.targetName}</div>
+                <div id="activity-piano" class="piano-keyboard"></div>
+            </div>
+        `;
+
+        // Build a focused piano around the target note
+        const pianoDiv = document.getElementById('activity-piano');
+        const minNote = Math.max(this.pianoKeyMin, step.targetNote - 5);
+        const maxNote = Math.min(this.pianoKeyMax, step.targetNote + 5);
+
+        const whiteNotes = [0, 2, 4, 5, 7, 9, 11];
+        const blackNotes = [1, 3, 6, 8, 10];
+        let whiteIndex = 0;
+
+        for (let note = minNote; note <= maxNote; note++) {
+            const noteInOctave = note % 12;
+            if (!blackNotes.includes(noteInOctave)) {
+                const key = document.createElement('div');
+                key.className = 'piano-key-white';
+                key.style.width = '40px';
+                key.style.height = '140px';
+
+                const label = document.createElement('span');
+                label.className = 'note-label';
+                label.textContent = noteNumberToName(note);
+                key.appendChild(label);
+
+                key.onclick = () => this.onActivityKeyClick(note, step, key);
+                pianoDiv.appendChild(key);
+                whiteIndex++;
+            }
+        }
+    }
+
+    renderRhythmPractice(container, step, activity) {
+        container.innerHTML = `
+            <div class="activity-instructions">
+                <h3>Rhythm Group ${this.currentStep + 1}</h3>
+                <p>Listen and tap along with the rhythm</p>
+            </div>
+            <div class="rhythm-display">
+                ${step.notes.map((n, i) => `
+                    <div class="rhythm-beat ${n.duration >= 960 ? 'whole' : n.duration >= 480 ? 'half' : 'quarter'}"
+                         data-index="${i}" data-note="${n.note}">
+                        ${n.name}
+                    </div>
+                `).join('')}
+            </div>
+            <button class="play-btn" onclick="app.playRhythmGroup()">▶ Play Rhythm</button>
+        `;
+
+        // Add click handlers to rhythm beats
+        container.querySelectorAll('.rhythm-beat').forEach((beat, i) => {
+            beat.onclick = async () => {
+                if (!this.synth.initialized) await this.synth.init();
+                const note = parseInt(beat.dataset.note);
+                const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
+                synth.triggerAttackRelease(noteNumberToName(note), '8n');
+                beat.classList.add('active');
+                setTimeout(() => beat.classList.remove('active'), 300);
+            };
+        });
+    }
+
+    playRhythmGroup() {
+        if (!this.currentActivity || !this.synth.initialized) return;
+        const step = this.currentActivity.steps[this.currentStep];
+        let time = 0;
+        step.notes.forEach(n => {
+            const dur = n.duration / 480; // normalize to beats
+            this.synth.playNote(n.note, dur >= 2 ? '2n' : dur >= 1 ? '4n' : '8n', time);
+            time += dur;
+        });
+    }
+
+    renderSightReading(container, step, activity) {
+        container.innerHTML = `
+            <div class="sight-reading">
+                <div class="activity-instructions">
+                    <h3>What note is this?</h3>
+                    <p>Listen and select the correct answer</p>
+                </div>
+                <div class="staff-display">
+                    <div class="note-on-staff">♪</div>
+                    <button class="play-btn" onclick="app.playSightNote(${step.targetNote})">▶ Play Note</button>
+                </div>
+                <div class="note-options">
+                    ${step.options.map(opt => `
+                        <button class="note-option" data-note="${opt}">${opt}</button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+
+        container.querySelectorAll('.note-option').forEach(btn => {
+            btn.onclick = () => {
+                if (btn.dataset.note === step.targetName) {
+                    btn.classList.add('correct');
+                    this.synth.playFeedback(true);
+                    setTimeout(() => this.advanceStep(), 600);
+                } else {
+                    btn.classList.add('wrong');
+                    this.synth.playFeedback(false);
+                }
+            };
+        });
+    }
+
+    async playSightNote(note) {
+        if (!this.synth.initialized) await this.synth.init();
+        const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
+        synth.triggerAttackRelease(noteNumberToName(note), '2n');
+    }
+
+    renderPlayAlong(container, step, activity) {
+        container.innerHTML = `
+            <div class="play-along">
+                <div class="activity-instructions">
+                    <h3>Play the Song</h3>
+                    <p>Play each note as it appears. Target: <strong>${step.targetName}</strong></p>
+                </div>
+                <div class="note-display">${step.targetName}</div>
+                <div id="activity-piano" class="piano-keyboard"></div>
+            </div>
+        `;
+
+        // Build piano (reuse logic)
+        const pianoDiv = document.getElementById('activity-piano');
+        const notes = this.currentSong.notes;
+        const minNote = Math.max(this.pianoKeyMin, Math.min(...notes.map(n => n.note)) - 1);
+        const maxNote = Math.min(this.pianoKeyMax, Math.max(...notes.map(n => n.note)) + 1);
+
+        const whiteNotes = [0, 2, 4, 5, 7, 9, 11];
+        const blackNotes = [1, 3, 6, 8, 10];
+        let whiteIndex = 0;
+
+        for (let note = minNote; note <= maxNote; note++) {
+            const noteInOctave = note % 12;
+            if (!blackNotes.includes(noteInOctave)) {
+                const key = document.createElement('div');
+                key.className = 'piano-key-white';
+                key.style.width = '36px';
+
+                const label = document.createElement('span');
+                label.className = 'note-label';
+                label.textContent = noteNumberToName(note);
+                key.appendChild(label);
+
+                key.onclick = () => this.onActivityKeyClick(note, step, key);
+                pianoDiv.appendChild(key);
+                whiteIndex++;
+            }
+        }
+    }
+
+    onActivityKeyClick(note, step, element) {
+        async function play() {
+            if (!app.synth.initialized) await app.synth.init();
+            const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
+            synth.triggerAttackRelease(noteNumberToName(note), '8n');
+        }
+        play();
+
+        if (step.targetNote === note) {
+            element.classList.add('correct');
+            this.synth.playFeedback(true);
+            setTimeout(() => {
+                element.classList.remove('correct');
+                this.advanceStep();
+            }, 400);
+        } else {
+            element.classList.add('wrong');
+            this.synth.playFeedback(false);
+            setTimeout(() => element.classList.remove('wrong'), 300);
+        }
+    }
+
+    advanceStep() {
+        this.currentStep++;
+        if (this.currentStep >= this.currentActivity.totalSteps) {
+            this.completeActivity();
+        } else {
+            this.renderActivity();
+        }
+    }
+
+    completeActivity() {
+        const key = this.currentSong.id + '-' + this.currentActivity.id;
+        const stars = Math.min(3, (this.progress.activityStars[key] || 0) + 1);
+        this.progress.activityStars[key] = stars;
+        this.progress.stars += stars;
+
+        if (!this.progress.completedSongs.includes(this.currentSong.id)) {
+            this.progress.completedSongs.push(this.currentSong.id);
+        }
+
+        this.saveProgress();
+
+        // Show celebration
+        const modal = document.getElementById('celebration-modal');
+        document.getElementById('celebration-title').textContent =
+            stars === 3 ? 'Perfect!' : stars === 2 ? 'Great Job!' : 'Well Done!';
+        document.getElementById('celebration-message').textContent =
+            `You completed ${this.currentActivity.name}!`;
+        document.getElementById('stars-earned').innerHTML =
+            Array(stars).fill('<span class="star">⭐</span>').join('');
+        modal.classList.add('active');
+    }
+
+    closeCelebration() {
+        document.getElementById('celebration-modal').classList.remove('active');
+        this.goToSong();
+    }
+}
+
+// Initialize the app
+const app = new PianoApp();
+window.app = app;
+
+document.addEventListener('DOMContentLoaded', () => app.init());
+
+    </script>
+  </body>
+</html>

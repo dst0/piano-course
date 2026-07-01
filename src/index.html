@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piano Learning Adventure 🎹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* INLINE_CSS_PLACEHOLDER */
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Loading Screen -->
+      <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+          <div class="loading-piano">
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+            <span class="piano-key black"></span>
+            <span class="piano-key white"></span>
+          </div>
+          <h1 class="loading-title">Piano Learning Adventure</h1>
+          <p class="loading-subtitle">Loading your musical journey...</p>
+          <div class="loading-bar">
+            <div class="loading-progress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Screen -->
+      <div id="home-screen" class="screen">
+        <header class="app-header">
+          <h1 class="app-title">🎹 Piano Adventure</h1>
+          <div class="header-stats">
+            <span class="stat">⭐ <span id="total-stars">0</span></span>
+            <span class="stat"
+              >🎵 <span id="songs-complete">0</span> songs</span
+            >
+          </div>
+        </header>
+
+        <main class="home-content">
+          <section class="welcome-section">
+            <h2>Your Learning Journey</h2>
+            <div class="progress-overview">
+              <div class="level-badge" id="current-level">Level 1</div>
+              <div class="progress-bar-container">
+                <div class="progress-bar" id="overall-progress"></div>
+              </div>
+              <p class="progress-text">Keep going! You're doing great!</p>
+            </div>
+          </section>
+
+          <section class="songs-section">
+            <h2>Your Songs</h2>
+            <div id="songs-list" class="songs-grid">
+              <!-- Songs populated by JS -->
+            </div>
+          </section>
+
+          <section class="concepts-section">
+            <h2>Skills & Concepts</h2>
+            <div id="concepts-list" class="concepts-grid">
+              <!-- Concepts populated by JS -->
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Song Screen -->
+      <div id="song-screen" class="screen">
+        <header class="app-header">
+          <button class="back-btn" onclick="app.goHome()">← Back</button>
+          <h1 id="song-title" class="song-title">Song Title</h1>
+          <div class="song-level" id="song-level">Level 1</div>
+        </header>
+
+        <main class="song-content">
+          <section class="song-preview">
+            <div id="piano-display" class="piano-display"></div>
+            <button
+              class="play-btn"
+              id="play-song-btn"
+              onclick="app.playSong()"
+            >
+              ▶ Play Song
+            </button>
+          </section>
+
+          <section class="activities-section">
+            <h2>Activities</h2>
+            <div id="activities-list" class="activities-list">
+              <!-- Activities populated by JS -->
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Activity Screen -->
+      <div id="activity-screen" class="screen">
+        <header class="app-header">
+          <button class="back-btn" onclick="app.goToSong()">← Back</button>
+          <h1 id="activity-title" class="activity-title">Activity Title</h1>
+          <div class="activity-progress" id="activity-progress">
+            <span id="current-step">1</span> / <span id="total-steps">5</span>
+          </div>
+        </header>
+
+        <main id="activity-content" class="activity-content">
+          <!-- Activity content populated by JS -->
+        </main>
+      </div>
+
+      <!-- Celebration Modal -->
+      <div id="celebration-modal" class="modal">
+        <div class="modal-content celebration">
+          <div class="stars-animation">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <h2 id="celebration-title">Amazing!</h2>
+          <p id="celebration-message">You completed the activity!</p>
+          <div class="stars-earned" id="stars-earned">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <button class="continue-btn" onclick="app.closeCelebration()">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tone.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <script>
+      /* INLINE_JS_PLACEHOLDER */
+    </script>
+  </body>
+</html>
