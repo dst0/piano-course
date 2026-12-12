@@ -35,6 +35,7 @@ runSuite('MIDI Parser', path.join(__dirname, 'test-midi-parser.js'));
 runSuite('Activities', path.join(__dirname, 'test-activities.js'));
 runSuite('Difficulty Engine', path.join(__dirname, 'test-difficulty.js'));
 runSuite('Song Builder', path.join(__dirname, 'test-songs.js'));
+runSuite('Subresource Integrity', path.join(__dirname, 'test-sri.js'));
 
 // Summary
 console.log('\n' + '='.repeat(50));
